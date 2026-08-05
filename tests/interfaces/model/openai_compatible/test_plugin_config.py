@@ -10,8 +10,8 @@ These tests verify:
 
 import importlib
 
-from dify_plugin.config.config import DifyPluginEnv
-from dify_plugin.interfaces.model.openai_compatible import llm
+from arkady_plugin.config.config import ArkadyPluginEnv
+from arkady_plugin.interfaces.model.openai_compatible import llm
 
 
 def test_plugin_config_exists() -> None:
@@ -21,8 +21,8 @@ def test_plugin_config_exists() -> None:
 
 
 def test_plugin_config_type() -> None:
-    """Test that _plugin_config is an instance of DifyPluginEnv"""
-    assert isinstance(llm._plugin_config, DifyPluginEnv)
+    """Test that _plugin_config is an instance of ArkadyPluginEnv"""
+    assert isinstance(llm._plugin_config, ArkadyPluginEnv)
 
 
 def test_plugin_config_has_max_request_timeout() -> None:
@@ -47,7 +47,7 @@ def test_plugin_config_singleton() -> None:
     config_id_1 = id(llm._plugin_config)
 
     # Import again, should be the same object
-    llm2 = importlib.import_module("dify_plugin.interfaces.model.openai_compatible.llm")
+    llm2 = importlib.import_module("arkady_plugin.interfaces.model.openai_compatible.llm")
 
     config_id_2 = id(llm2._plugin_config)
 
@@ -65,11 +65,11 @@ def test_plugin_config_timeout_values_reasonable() -> None:
 
 
 def test_plugin_config_can_create_new_instance() -> None:
-    """Test that new DifyPluginEnv instances can be created.
+    """Test that new ArkadyPluginEnv instances can be created.
 
     Verify the config class itself works.
     """
-    new_config = DifyPluginEnv()
-    assert isinstance(new_config, DifyPluginEnv)
+    new_config = ArkadyPluginEnv()
+    assert isinstance(new_config, ArkadyPluginEnv)
     assert hasattr(new_config, "MAX_REQUEST_TIMEOUT")
     assert hasattr(new_config, "MAX_INVOCATION_TIMEOUT")

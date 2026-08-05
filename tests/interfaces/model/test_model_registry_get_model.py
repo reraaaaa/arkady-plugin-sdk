@@ -2,13 +2,13 @@ import time
 from collections.abc import Mapping
 from concurrent.futures import ThreadPoolExecutor
 
-from dify_plugin.entities import I18nObject
-from dify_plugin.entities.model import ModelType
-from dify_plugin.entities.model.provider import (
+from arkady_plugin.entities import I18nObject
+from arkady_plugin.entities.model import ModelType
+from arkady_plugin.entities.model.provider import (
     ProviderEntity,
 )
-from dify_plugin.interfaces.model import ModelProvider
-from dify_plugin.interfaces.model.ai_model import AIModel, InvokeError
+from arkady_plugin.interfaces.model import ModelProvider
+from arkady_plugin.interfaces.model.ai_model import AIModel, InvokeError
 
 from .utils import prepare_model_factory
 

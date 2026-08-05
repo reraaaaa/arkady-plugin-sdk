@@ -1,17 +1,17 @@
 from collections.abc import Mapping
 
-from dify_plugin.entities.model import ModelType
-from dify_plugin.entities.model.rerank import (
+from arkady_plugin.entities.model import ModelType
+from arkady_plugin.entities.model.rerank import (
     MultiModalRerankResult,
     RerankDocument,
     RerankResult,
 )
-from dify_plugin.entities.model.text_embedding import (
+from arkady_plugin.entities.model.text_embedding import (
     MultiModalContent,
     MultiModalContentType,
 )
-from dify_plugin.errors.model import InvokeError
-from dify_plugin.interfaces.model.rerank_model import RerankModel
+from arkady_plugin.errors.model import InvokeError
+from arkady_plugin.interfaces.model.rerank_model import RerankModel
 
 from .utils import prepare_model_factory
 

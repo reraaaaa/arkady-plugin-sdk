@@ -1,8 +1,8 @@
-from dify_plugin.config.config import DifyPluginEnv
-from dify_plugin.core.entities.message import SessionMessage
-from dify_plugin.core.server.io_server import IOServer
-from dify_plugin.core.server.stdio.request_reader import StdioRequestReader
-from dify_plugin.core.server.stdio.response_writer import StdioResponseWriter
+from arkady_plugin.config.config import ArkadyPluginEnv
+from arkady_plugin.core.entities.message import SessionMessage
+from arkady_plugin.core.server.io_server import IOServer
+from arkady_plugin.core.server.stdio.request_reader import StdioRequestReader
+from arkady_plugin.core.server.stdio.response_writer import StdioResponseWriter
 
 
 class CapturingResponseWriter(StdioResponseWriter):
@@ -58,7 +58,7 @@ class FailingIOServer(IOServer):
 def test_execute_request_error_includes_traceback() -> None:
     reader = StdioRequestReader()
     writer = CapturingResponseWriter()
-    server = FailingIOServer(DifyPluginEnv(), reader, writer)
+    server = FailingIOServer(ArkadyPluginEnv(), reader, writer)
 
     server._execute_request_in_thread(
         "session-1",

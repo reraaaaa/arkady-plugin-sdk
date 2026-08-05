@@ -1,4 +1,4 @@
-from dify_plugin.core.server.stdio.response_writer import StdioResponseWriter
+from arkady_plugin.core.server.stdio.response_writer import StdioResponseWriter
 
 
 class RecordingResponseWriter(StdioResponseWriter):

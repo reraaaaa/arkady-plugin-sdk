@@ -2,18 +2,18 @@ import pathlib
 
 import pytest
 
-from dify_plugin.config.integration_config import IntegrationConfig, find_dify_cli_path
-from dify_plugin.core.entities.plugin.request import (
+from arkady_plugin.config.integration_config import IntegrationConfig, find_dify_cli_path
+from arkady_plugin.core.entities.plugin.request import (
     ModelActions,
     ModelInvokeLLMRequest,
     PluginInvokeType,
 )
-from dify_plugin.entities.model import ModelType
-from dify_plugin.entities.model.llm import LLMResultChunk
-from dify_plugin.entities.model.message import UserPromptMessage
-from dify_plugin.integration.run import PluginRunner
+from arkady_plugin.entities.model import ModelType
+from arkady_plugin.entities.model.llm import LLMResultChunk
+from arkady_plugin.entities.model.message import UserPromptMessage
+from arkady_plugin.integration.run import PluginRunner
 
-# Import requests only after dify_plugin applies its gevent patch.
+# Import requests only after arkady_plugin applies its gevent patch.
 # isort: split
 
 import requests
@@ -24,7 +24,7 @@ _OPENAI_PLUGIN_URL = (
 
 pytestmark = pytest.mark.skipif(
     find_dify_cli_path() is None,
-    reason="dify cli not found; install dify-plugin-cli to run integration tests",
+    reason="dify cli not found; install arkady-plugin-cli to run integration tests",
 )
 
 

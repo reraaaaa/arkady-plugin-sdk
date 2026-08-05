@@ -1,8 +1,8 @@
 import unittest
 
-from dify_plugin.entities.model import AIModelEntity, ModelPropertyKey, ModelType
-from dify_plugin.entities.model.llm import LLMMode, LLMResult
-from dify_plugin.interfaces.model.large_language_model import LargeLanguageModel
+from arkady_plugin.entities.model import AIModelEntity, ModelPropertyKey, ModelType
+from arkady_plugin.entities.model.llm import LLMMode, LLMResult
+from arkady_plugin.interfaces.model.large_language_model import LargeLanguageModel
 
 
 class MockLLM(LargeLanguageModel):

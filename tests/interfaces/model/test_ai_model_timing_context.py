@@ -4,9 +4,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
-from dify_plugin.errors.model import InvokeError
-from dify_plugin.interfaces.exec.ai_model import TimingContextRaceConditionError
-from dify_plugin.interfaces.model.ai_model import AIModel
+from arkady_plugin.errors.model import InvokeError
+from arkady_plugin.interfaces.exec.ai_model import TimingContextRaceConditionError
+from arkady_plugin.interfaces.model.ai_model import AIModel
 
 
 class MockAIModel(AIModel):

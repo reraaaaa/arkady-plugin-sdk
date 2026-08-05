@@ -5,11 +5,11 @@ from unittest.mock import MagicMock
 import pytest
 from werkzeug import Request, Response
 
-from dify_plugin.core.runtime import Session
-from dify_plugin.core.trigger_factory import TriggerFactory
-from dify_plugin.entities import I18nObject, ParameterOption
-from dify_plugin.entities.provider_config import CredentialType
-from dify_plugin.entities.trigger import (
+from arkady_plugin.core.runtime import Session
+from arkady_plugin.core.trigger_factory import TriggerFactory
+from arkady_plugin.entities import I18nObject, ParameterOption
+from arkady_plugin.entities.provider_config import CredentialType
+from arkady_plugin.entities.trigger import (
     EventConfiguration,
     EventConfigurationExtra,
     EventDispatch,
@@ -25,7 +25,7 @@ from dify_plugin.entities.trigger import (
     UnsubscribeResult,
     Variables,
 )
-from dify_plugin.interfaces.trigger import (
+from arkady_plugin.interfaces.trigger import (
     Event,
     EventRuntime,
     Trigger,

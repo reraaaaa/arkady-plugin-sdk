@@ -2,7 +2,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from dify_plugin.interfaces.model.openai_compatible.rerank import (
+from arkady_plugin.interfaces.model.openai_compatible.rerank import (
     OAICompatRerankModel,
 )
 
@@ -38,7 +38,7 @@ def test_invoke_only_sends_authorization_with_api_key(
     response.json.return_value = {"results": [{"index": 0, "relevance_score": 1.0}]}
 
     with patch(
-        "dify_plugin.interfaces.model.openai_compatible.rerank.post",
+        "arkady_plugin.interfaces.model.openai_compatible.rerank.post",
         return_value=response,
     ) as post:
         OAICompatRerankModel([]).invoke(

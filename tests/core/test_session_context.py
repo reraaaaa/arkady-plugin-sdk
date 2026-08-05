@@ -1,14 +1,14 @@
 from collections.abc import Generator
 from unittest.mock import MagicMock
 
-import dify_plugin
-from dify_plugin.core.entities.plugin.request import ModelInvokeTextEmbeddingRequest
-from dify_plugin.core.plugin_executor import PluginExecutor
-from dify_plugin.core.runtime import Session
-from dify_plugin.core.session_context import get_current_session
-from dify_plugin.entities.model import EmbeddingInputType
-from dify_plugin.interfaces.model.large_language_model import LargeLanguageModel
-from dify_plugin.interfaces.model.text_embedding_model import TextEmbeddingModel
+import arkady_plugin
+from arkady_plugin.core.entities.plugin.request import ModelInvokeTextEmbeddingRequest
+from arkady_plugin.core.plugin_executor import PluginExecutor
+from arkady_plugin.core.runtime import Session
+from arkady_plugin.core.session_context import get_current_session
+from arkady_plugin.entities.model import EmbeddingInputType
+from arkady_plugin.interfaces.model.large_language_model import LargeLanguageModel
+from arkady_plugin.interfaces.model.text_embedding_model import TextEmbeddingModel
 
 
 def _session(app_id: str = "app-1") -> Session:
@@ -53,8 +53,8 @@ def _text_embedding_data() -> ModelInvokeTextEmbeddingRequest:
 
 
 def test_get_current_session_is_public() -> None:
-    assert dify_plugin.get_current_session is get_current_session
-    assert "get_current_session" in dify_plugin.__all__
+    assert arkady_plugin.get_current_session is get_current_session
+    assert "get_current_session" in arkady_plugin.__all__
 
 
 def test_llm_stream_keeps_session_until_consumed() -> None:

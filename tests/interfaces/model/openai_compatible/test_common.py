@@ -1,4 +1,4 @@
-from dify_plugin.interfaces.model.openai_compatible import common
+from arkady_plugin.interfaces.model.openai_compatible import common
 
 
 def test_join_endpoint_url_normalizes_single_separator() -> None:

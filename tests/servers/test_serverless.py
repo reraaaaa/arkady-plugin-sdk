@@ -4,8 +4,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from dify_plugin.core.server.serverless import request_reader as serverless_module
-from dify_plugin.core.server.serverless.request_reader import ServerlessRequestReader
+from arkady_plugin.core.server.serverless import request_reader as serverless_module
+from arkady_plugin.core.server.serverless.request_reader import ServerlessRequestReader
 
 
 def _handle_request(

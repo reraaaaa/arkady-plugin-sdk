@@ -1,10 +1,10 @@
 from unittest.mock import MagicMock
 
-from dify_plugin.core.model_factory import ModelFactory
-from dify_plugin.entities import I18nObject
-from dify_plugin.entities.model import ModelType
-from dify_plugin.entities.model.provider import ProviderEntity
-from dify_plugin.interfaces.model import ModelProvider
+from arkady_plugin.core.model_factory import ModelFactory
+from arkady_plugin.entities import I18nObject
+from arkady_plugin.entities.model import ModelType
+from arkady_plugin.entities.model.provider import ProviderEntity
+from arkady_plugin.interfaces.model import ModelProvider
 
 
 def test_provider_dark_icons_are_preserved() -> None:

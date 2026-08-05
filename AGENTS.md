@@ -40,20 +40,20 @@ just clean                             # Remove local build/test artifacts
 ### Repository Structure
 
 - **Root Level:** Python SDK package, project metadata, and tests
-- **`src/dify_plugin/`:** Main Python SDK implementation
+- **`src/arkady_plugin/`:** Main Python SDK implementation
 
 ### Core SDK Architecture
 
 The Dify Plugin SDK follows a modular architecture with clear separation of concerns:
 
-#### Core Components (`src/dify_plugin/core/`)
+#### Core Components (`src/arkady_plugin/core/`)
 
 - **`runtime.py`:** Session management and backwards invocation system
 - **`plugin_executor.py`:** Main execution engine for plugin operations
 - **`plugin_registration.py`:** Plugin discovery and registration system
 - **`server/`:** Multi-protocol communication layer (stdio, TCP, serverless)
 
-#### Plugin Types (`src/dify_plugin/interfaces/`)
+#### Plugin Types (`src/arkady_plugin/interfaces/`)
 
 - **`model/`:** AI model integrations (LLM, embedding, TTS, etc.)
 - **`tool/`:** Tool providers and individual tools

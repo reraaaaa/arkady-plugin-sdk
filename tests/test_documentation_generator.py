@@ -2,7 +2,7 @@ from enum import Enum
 
 from pydantic import BaseModel
 
-from dify_plugin.core.documentation.generator import SchemaDocumentationGenerator
+from arkady_plugin.core.documentation.generator import SchemaDocumentationGenerator
 
 
 class ReferencedModel(BaseModel):

@@ -6,14 +6,14 @@ from unittest.mock import MagicMock, PropertyMock, patch
 
 import pytest
 
-from dify_plugin.entities.model.llm import LLMResultChunk
-from dify_plugin.entities.model.message import (
+from arkady_plugin.entities.model.llm import LLMResultChunk
+from arkady_plugin.entities.model.message import (
     TextPromptMessageContent,
     UserPromptMessage,
     VideoPromptMessageContent,
 )
-from dify_plugin.errors.model import CredentialsValidateFailedError
-from dify_plugin.interfaces.model.openai_compatible.llm import (
+from arkady_plugin.errors.model import CredentialsValidateFailedError
+from arkady_plugin.interfaces.model.openai_compatible.llm import (
     OAICompatLargeLanguageModel,
 )
 
@@ -79,7 +79,7 @@ def test_validate_credentials_passes_extra_headers(
     }
 
     with patch(
-        "dify_plugin.interfaces.model.openai_compatible.llm.requests.post",
+        "arkady_plugin.interfaces.model.openai_compatible.llm.requests.post",
         return_value=response,
     ) as post:
         OAICompatLargeLanguageModel([]).validate_credentials("model", credentials)
@@ -146,7 +146,7 @@ def test_generate_encodes_request_json_as_utf8() -> None:
     llm = OAICompatLargeLanguageModel([])
 
     with patch(
-        "dify_plugin.interfaces.model.openai_compatible.llm.requests.post",
+        "arkady_plugin.interfaces.model.openai_compatible.llm.requests.post",
         return_value=response,
     ) as post:
         llm._generate(
@@ -165,7 +165,7 @@ def test_generate_encodes_request_json_as_utf8() -> None:
 
     with (
         patch(
-            "dify_plugin.interfaces.model.openai_compatible.llm.requests.post",
+            "arkady_plugin.interfaces.model.openai_compatible.llm.requests.post",
         ) as invalid_post,
         pytest.raises(
             ValueError,
@@ -194,7 +194,7 @@ def test_validate_credentials_rejects_non_mapping_extra_headers(
 
     with (
         patch(
-            "dify_plugin.interfaces.model.openai_compatible.llm.requests.post",
+            "arkady_plugin.interfaces.model.openai_compatible.llm.requests.post",
         ) as post,
         pytest.raises(CredentialsValidateFailedError),
     ):
@@ -216,7 +216,7 @@ def test_validate_credentials_wraps_unreadable_error_response() -> None:
 
     with (
         patch(
-            "dify_plugin.interfaces.model.openai_compatible.llm.requests.post",
+            "arkady_plugin.interfaces.model.openai_compatible.llm.requests.post",
             return_value=response,
         ),
         pytest.raises(RuntimeError) as exc_info,
@@ -236,7 +236,7 @@ def test_validate_credentials_accepts_mapping_response() -> None:
     }
 
     with patch(
-        "dify_plugin.interfaces.model.openai_compatible.llm.requests.post",
+        "arkady_plugin.interfaces.model.openai_compatible.llm.requests.post",
         return_value=response,
     ):
         OAICompatLargeLanguageModel([]).validate_credentials("model", credentials)
@@ -255,7 +255,7 @@ def test_validate_credentials_wraps_lazy_mapping_errors() -> None:
 
     with (
         patch(
-            "dify_plugin.interfaces.model.openai_compatible.llm.requests.post",
+            "arkady_plugin.interfaces.model.openai_compatible.llm.requests.post",
             return_value=response,
         ),
         pytest.raises(CredentialsValidateFailedError, match=error_message),
@@ -285,7 +285,7 @@ def test_validate_credentials_preserves_response_credential_errors() -> None:
 
     with (
         patch(
-            "dify_plugin.interfaces.model.openai_compatible.llm.requests.post",
+            "arkady_plugin.interfaces.model.openai_compatible.llm.requests.post",
             return_value=response,
         ),
         pytest.raises(CredentialsValidateFailedError) as exc_info,
@@ -305,7 +305,7 @@ def test_validate_credentials_preserves_mapping_membership_access() -> None:
     }
 
     with patch(
-        "dify_plugin.interfaces.model.openai_compatible.llm.requests.post",
+        "arkady_plugin.interfaces.model.openai_compatible.llm.requests.post",
         return_value=response,
     ):
         OAICompatLargeLanguageModel([]).validate_credentials("model", credentials)
@@ -325,7 +325,7 @@ def test_validate_credentials_compares_status_once() -> None:
 
     with (
         patch(
-            "dify_plugin.interfaces.model.openai_compatible.llm.requests.post",
+            "arkady_plugin.interfaces.model.openai_compatible.llm.requests.post",
             return_value=response,
         ),
         pytest.raises(CredentialsValidateFailedError),
@@ -348,7 +348,7 @@ def test_validate_credentials_preserves_failed_status_second_access() -> None:
 
     with (
         patch(
-            "dify_plugin.interfaces.model.openai_compatible.llm.requests.post",
+            "arkady_plugin.interfaces.model.openai_compatible.llm.requests.post",
             return_value=response,
         ),
         pytest.raises(CredentialsValidateFailedError) as exc_info,
@@ -370,7 +370,7 @@ def test_validate_credentials_preserves_response_truthiness_hook() -> None:
 
     with (
         patch(
-            "dify_plugin.interfaces.model.openai_compatible.llm.requests.post",
+            "arkady_plugin.interfaces.model.openai_compatible.llm.requests.post",
             return_value=response,
         ),
         pytest.raises(CredentialsValidateFailedError) as exc_info,
@@ -394,7 +394,7 @@ def test_validate_credentials_preserves_status_failure_truthiness_hook() -> None
 
     with (
         patch(
-            "dify_plugin.interfaces.model.openai_compatible.llm.requests.post",
+            "arkady_plugin.interfaces.model.openai_compatible.llm.requests.post",
             return_value=response,
         ),
         pytest.raises(CredentialsValidateFailedError) as exc_info,
@@ -416,7 +416,7 @@ def test_validate_credentials_truth_tests_stream_mode_once() -> None:
     }
 
     with patch(
-        "dify_plugin.interfaces.model.openai_compatible.llm.requests.post",
+        "arkady_plugin.interfaces.model.openai_compatible.llm.requests.post",
         return_value=response,
     ) as post:
         OAICompatLargeLanguageModel([]).validate_credentials("model", credentials)

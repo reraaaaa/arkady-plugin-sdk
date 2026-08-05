@@ -1,11 +1,11 @@
 from collections.abc import Generator
 from unittest.mock import MagicMock
 
-from dify_plugin.core.entities.plugin.request import ModelInvokeTTSRequest
-from dify_plugin.core.plugin_executor import PluginExecutor
-from dify_plugin.core.runtime import Session
-from dify_plugin.entities.model import ModelType
-from dify_plugin.interfaces.model.tts_model import TTSModel
+from arkady_plugin.core.entities.plugin.request import ModelInvokeTTSRequest
+from arkady_plugin.core.plugin_executor import PluginExecutor
+from arkady_plugin.core.runtime import Session
+from arkady_plugin.entities.model import ModelType
+from arkady_plugin.interfaces.model.tts_model import TTSModel
 
 
 def _invoke_tts(

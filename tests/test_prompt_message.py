@@ -1,6 +1,6 @@
 import pytest
 
-from dify_plugin.entities.model.message import (
+from arkady_plugin.entities.model.message import (
     AssistantPromptMessage,
     ImagePromptMessageContent,
     PromptMessageRole,

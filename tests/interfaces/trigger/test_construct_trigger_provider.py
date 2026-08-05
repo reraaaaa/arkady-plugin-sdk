@@ -5,17 +5,17 @@ from typing import Any
 import pytest
 from werkzeug import Request, Response
 
-from dify_plugin.core.runtime import Session
-from dify_plugin.core.server.stdio.request_reader import StdioRequestReader
-from dify_plugin.core.server.stdio.response_writer import StdioResponseWriter
-from dify_plugin.entities.provider_config import CredentialType
-from dify_plugin.entities.trigger import (
+from arkady_plugin.core.runtime import Session
+from arkady_plugin.core.server.stdio.request_reader import StdioRequestReader
+from arkady_plugin.core.server.stdio.response_writer import StdioResponseWriter
+from arkady_plugin.entities.provider_config import CredentialType
+from arkady_plugin.entities.trigger import (
     EventDispatch,
     Subscription,
     TriggerSubscriptionConstructorRuntime,
     UnsubscribeResult,
 )
-from dify_plugin.interfaces.trigger import (
+from arkady_plugin.interfaces.trigger import (
     Trigger,
     TriggerRuntime,
     TriggerSubscriptionConstructor,

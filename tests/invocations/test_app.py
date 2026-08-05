@@ -2,10 +2,10 @@ from collections.abc import Generator
 from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 
-from dify_plugin.core.entities.invocation import InvokeType
-from dify_plugin.core.runtime import Session
-from dify_plugin.core.server.stdio.request_reader import StdioRequestReader
-from dify_plugin.core.server.stdio.response_writer import StdioResponseWriter
+from arkady_plugin.core.entities.invocation import InvokeType
+from arkady_plugin.core.runtime import Session
+from arkady_plugin.core.server.stdio.request_reader import StdioRequestReader
+from arkady_plugin.core.server.stdio.response_writer import StdioResponseWriter
 
 
 def _build_session() -> Session:

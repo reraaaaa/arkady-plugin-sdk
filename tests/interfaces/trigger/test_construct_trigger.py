@@ -4,12 +4,12 @@ from typing import Any
 
 from werkzeug import Request
 
-from dify_plugin.core.runtime import Session
-from dify_plugin.core.server.stdio.request_reader import StdioRequestReader
-from dify_plugin.core.server.stdio.response_writer import StdioResponseWriter
-from dify_plugin.entities.provider_config import CredentialType
-from dify_plugin.entities.trigger import Subscription, Variables
-from dify_plugin.interfaces.trigger import Event, EventRuntime
+from arkady_plugin.core.runtime import Session
+from arkady_plugin.core.server.stdio.request_reader import StdioRequestReader
+from arkady_plugin.core.server.stdio.response_writer import StdioResponseWriter
+from arkady_plugin.entities.provider_config import CredentialType
+from arkady_plugin.entities.trigger import Subscription, Variables
+from arkady_plugin.interfaces.trigger import Event, EventRuntime
 
 
 def test_construct_trigger() -> None:

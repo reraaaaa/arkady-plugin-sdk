@@ -2,7 +2,7 @@ import json
 
 from pydantic import BaseModel
 
-from dify_plugin.core.entities.plugin.request import (
+from arkady_plugin.core.entities.plugin.request import (
     AgentActions,
     DatasourceActions,
     DynamicParameterActions,
@@ -13,7 +13,7 @@ from dify_plugin.core.entities.plugin.request import (
     ToolActions,
     TriggerActions,
 )
-from dify_plugin.integration.entities import PluginInvokeRequest
+from arkady_plugin.integration.entities import PluginInvokeRequest
 
 
 class EmptyRequest(BaseModel):

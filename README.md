@@ -60,7 +60,7 @@ When depending on this SDK, it's recommended to specify version constraints that
 Example in your project's dependency management:
 
 ```python
-dify_plugin >= 0.8
+arkady_plugin >= 0.8
 ```
 
 ## Manifest Version Reference

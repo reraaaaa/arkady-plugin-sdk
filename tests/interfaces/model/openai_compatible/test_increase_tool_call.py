@@ -1,7 +1,7 @@
 from unittest.mock import MagicMock, patch
 
-from dify_plugin.entities.model.message import AssistantPromptMessage
-from dify_plugin.interfaces.model.openai_compatible.llm import (
+from arkady_plugin.entities.model.message import AssistantPromptMessage
+from arkady_plugin.interfaces.model.openai_compatible.llm import (
     _increase_tool_call,  # ruff:ignore[import-private-name]
 )
 
@@ -207,7 +207,7 @@ def test__increase_tool_call() -> None:
     mock_id_generator = MagicMock()
     mock_id_generator.side_effect = [exp_case.id for exp_case in EXPECTED_CASE_4]
     with patch(
-        "dify_plugin.interfaces.model.openai_compatible.llm._gen_tool_call_id",
+        "arkady_plugin.interfaces.model.openai_compatible.llm._gen_tool_call_id",
         mock_id_generator,
     ):
         _run_case(INPUTS_CASE_4, EXPECTED_CASE_4)

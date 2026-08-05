@@ -64,7 +64,7 @@ uv run prek validate-config
 Use `just` by default. For targeted work, direct tool usage is still fine:
 
 ```bash
-uv run ruff check src/dify_plugin/path.py
+uv run ruff check src/arkady_plugin/path.py
 uv run pytest tests/path/test_file.py -k keyword
 uv run prek run -a
 ```
@@ -85,7 +85,7 @@ Notes:
 
 - `just check` is the non-mutating validation entrypoint used by PR checks and Git hooks.
 - Integration tests that need the Dify plugin CLI are skipped when the binary is unavailable.
-- CI installs the CLI with [`scripts/setup-dify-plugin-cli.sh`](scripts/setup-dify-plugin-cli.sh) before running tests.
+- CI installs the CLI with [`scripts/setup-arkady-plugin-cli.sh`](scripts/setup-arkady-plugin-cli.sh) before running tests.
 - If you change dependencies, refresh and commit [`uv.lock`](uv.lock) before opening a pull request.
 
 Run `just check` for every change, plus `just test` for behavior changes, `just build` for packaging changes, and `just docs` for schema changes.

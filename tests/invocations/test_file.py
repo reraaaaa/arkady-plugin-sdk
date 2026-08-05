@@ -1,4 +1,4 @@
-from dify_plugin.invocations.file import UploadFileResponse
+from arkady_plugin.invocations.file import UploadFileResponse
 
 
 def test_upload_response_converts_to_tool_file_parameter() -> None:

@@ -2,17 +2,17 @@ from collections.abc import Generator, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
-from dify_plugin.core.runtime import Session
-from dify_plugin.core.server.stdio.request_reader import StdioRequestReader
-from dify_plugin.core.server.stdio.response_writer import StdioResponseWriter
-from dify_plugin.entities.datasource import (
+from arkady_plugin.core.runtime import Session
+from arkady_plugin.core.server.stdio.request_reader import StdioRequestReader
+from arkady_plugin.core.server.stdio.response_writer import StdioResponseWriter
+from arkady_plugin.entities.datasource import (
     DatasourceGetPagesResponse,
     DatasourceMessage,
     DatasourceRuntime,
     GetOnlineDocumentPageContentRequest,
 )
-from dify_plugin.interfaces.datasource.online_document import OnlineDocumentDatasource
-from dify_plugin.interfaces.datasource.website import WebsiteCrawlDatasource
+from arkady_plugin.interfaces.datasource.online_document import OnlineDocumentDatasource
+from arkady_plugin.interfaces.datasource.website import WebsiteCrawlDatasource
 
 
 def test_construct_website_crawl_datasource() -> None:

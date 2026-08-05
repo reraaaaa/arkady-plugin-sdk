@@ -1,6 +1,6 @@
 import pytest
 
-from dify_plugin.entities.tool import ToolParameter, ToolSelector
+from arkady_plugin.entities.tool import ToolParameter, ToolSelector
 
 
 def test_tool_parameter_supports_multiple_select() -> None:

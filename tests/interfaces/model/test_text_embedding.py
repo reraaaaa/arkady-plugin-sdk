@@ -1,16 +1,16 @@
 from collections.abc import Mapping
 from decimal import Decimal
 
-from dify_plugin.entities.model import EmbeddingInputType, ModelType
-from dify_plugin.entities.model.text_embedding import (
+from arkady_plugin.entities.model import EmbeddingInputType, ModelType
+from arkady_plugin.entities.model.text_embedding import (
     EmbeddingUsage,
     MultiModalContent,
     MultiModalContentType,
     MultiModalEmbeddingResult,
     TextEmbeddingResult,
 )
-from dify_plugin.errors.model import InvokeError
-from dify_plugin.interfaces.model.text_embedding_model import TextEmbeddingModel
+from arkady_plugin.errors.model import InvokeError
+from arkady_plugin.interfaces.model.text_embedding_model import TextEmbeddingModel
 
 from .utils import prepare_model_factory
 

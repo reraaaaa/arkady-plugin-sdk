@@ -5,31 +5,31 @@ from typing import Any, Literal
 import pytest
 from pydantic import JsonValue, ValidationError
 
-from dify_plugin.config.config import DifyPluginEnv
-from dify_plugin.core.entities.plugin.request import (
+from arkady_plugin.config.config import ArkadyPluginEnv
+from arkady_plugin.core.entities.plugin.request import (
     ModelActions,
     ModelCheckPollingRequest,
     ModelStartPollingRequest,
 )
-from dify_plugin.core.plugin_executor import PluginExecutor
-from dify_plugin.core.runtime import Session
-from dify_plugin.entities import I18nObject
-from dify_plugin.entities.model import AIModelEntity, FetchFrom, ModelFeature, ModelType
-from dify_plugin.entities.model.llm import (
+from arkady_plugin.core.plugin_executor import PluginExecutor
+from arkady_plugin.core.runtime import Session
+from arkady_plugin.entities import I18nObject
+from arkady_plugin.entities.model import AIModelEntity, FetchFrom, ModelFeature, ModelType
+from arkady_plugin.entities.model.llm import (
     LLMPollingResult,
     LLMPollingStatus,
     LLMResult,
     LLMResultChunk,
     LLMUsage,
 )
-from dify_plugin.entities.model.message import (
+from arkady_plugin.entities.model.message import (
     AssistantPromptMessage,
     PromptMessage,
     PromptMessageTool,
     UserPromptMessage,
 )
-from dify_plugin.errors.model import InvokeError
-from dify_plugin.interfaces.model.large_language_model import LargeLanguageModel
+from arkady_plugin.errors.model import InvokeError
+from arkady_plugin.interfaces.model.large_language_model import LargeLanguageModel
 
 
 @dataclass(frozen=True)
@@ -298,7 +298,7 @@ def test_check_polling_request_rejects_empty_plugin_state() -> None:
 def test_executor_starts_llm_polling() -> None:
     scenario = PollingScenario()
     model = PollingLLM(scenario)
-    executor = PluginExecutor(DifyPluginEnv(), ModelRegistration(model))
+    executor = PluginExecutor(ArkadyPluginEnv(), ModelRegistration(model))
 
     response = executor.start_llm_polling(
         Session.empty_session(),
@@ -325,7 +325,7 @@ def test_executor_starts_llm_polling() -> None:
 def test_executor_checks_llm_polling() -> None:
     scenario = PollingScenario()
     model = PollingLLM(scenario)
-    executor = PluginExecutor(DifyPluginEnv(), ModelRegistration(model))
+    executor = PluginExecutor(ArkadyPluginEnv(), ModelRegistration(model))
 
     response = executor.check_llm_polling(
         Session.empty_session(),
@@ -345,7 +345,7 @@ def test_executor_checks_llm_polling() -> None:
 def test_executor_rejects_llm_without_polling_feature() -> None:
     scenario = PollingScenario()
     model = NonPollingLLM(scenario)
-    executor = PluginExecutor(DifyPluginEnv(), ModelRegistration(model))
+    executor = PluginExecutor(ArkadyPluginEnv(), ModelRegistration(model))
 
     with pytest.raises(ValueError, match="does not support polling"):
         executor.start_llm_polling(

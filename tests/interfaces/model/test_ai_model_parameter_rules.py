@@ -5,8 +5,8 @@ from unittest.mock import MagicMock
 import pytest
 from pydantic import ConfigDict
 
-from dify_plugin.entities import I18nObject
-from dify_plugin.entities.model import (
+from arkady_plugin.entities import I18nObject
+from arkady_plugin.entities.model import (
     PARAMETER_RULE_TEMPLATE,
     AIModelEntity,
     DefaultParameterName,
@@ -14,8 +14,8 @@ from dify_plugin.entities.model import (
     ParameterRule,
     ParameterType,
 )
-from dify_plugin.errors.model import InvokeError
-from dify_plugin.interfaces.model.ai_model import AIModel
+from arkady_plugin.errors.model import InvokeError
+from arkady_plugin.interfaces.model.ai_model import AIModel
 
 
 class PostInitParameterRule(ParameterRule):

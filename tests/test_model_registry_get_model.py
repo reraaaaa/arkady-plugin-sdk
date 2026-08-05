@@ -3,28 +3,28 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from dify_plugin.core.model_factory import ModelFactory
-from dify_plugin.core.plugin_registration import PluginRegistration
-from dify_plugin.entities import I18nObject
-from dify_plugin.entities.model import ModelType
-from dify_plugin.entities.model.llm import (
+from arkady_plugin.core.model_factory import ModelFactory
+from arkady_plugin.core.plugin_registration import PluginRegistration
+from arkady_plugin.entities import I18nObject
+from arkady_plugin.entities.model import ModelType
+from arkady_plugin.entities.model.llm import (
     LLMResult,
     LLMResultChunk,
     LLMResultChunkDelta,
 )
-from dify_plugin.entities.model.message import (
+from arkady_plugin.entities.model.message import (
     AssistantPromptMessage,
     PromptMessage,
     PromptMessageTool,
 )
-from dify_plugin.entities.model.provider import (
+from arkady_plugin.entities.model.provider import (
     ModelProviderConfiguration,
     ModelProviderConfigurationExtra,
     ProviderEntity,
 )
-from dify_plugin.errors.model import InvokeError
-from dify_plugin.interfaces.model import ModelProvider
-from dify_plugin.interfaces.model.ai_model import AIModel
+from arkady_plugin.errors.model import InvokeError
+from arkady_plugin.interfaces.model import ModelProvider
+from arkady_plugin.interfaces.model.ai_model import AIModel
 
 
 class MockModelProvider(ModelProvider):

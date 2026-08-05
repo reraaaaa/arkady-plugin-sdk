@@ -2,8 +2,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from dify_plugin.entities.model.tts import TTSResult
-from dify_plugin.interfaces.model.tts_model import TTSModel
+from arkady_plugin.entities.model.tts import TTSResult
+from arkady_plugin.interfaces.model.tts_model import TTSModel
 
 
 @pytest.mark.parametrize(

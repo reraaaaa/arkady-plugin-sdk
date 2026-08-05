@@ -1,0 +1,16 @@
+arkady-plugin-sdk
+Copyright 2026 reraaaaa
+
+This product is a derivative work of dify-plugin-sdks
+(https://github.com/langgenius/dify-plugin-sdks), Copyright 2024-2026
+LangGenius, Inc., licensed under the Apache License, Version 2.0.
+
+Modifications from the original:
+- Package renamed: dify_plugin -> arkady_plugin (import path, PyPI project
+  name, and all internal identifiers, including the DifyPluginEnv class,
+  renamed to ArkadyPluginEnv).
+- Project metadata (description, keywords, author, repository URLs)
+  updated to reflect this fork.
+
+See LICENSE for the full text of the Apache License, Version 2.0, under
+which both the original work and this derivative work are distributed.

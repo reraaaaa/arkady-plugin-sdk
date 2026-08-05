@@ -1,18 +1,18 @@
 from collections.abc import Generator
 from concurrent.futures import ThreadPoolExecutor
 
-from dify_plugin.core.runtime import Session
-from dify_plugin.core.server.stdio.request_reader import StdioRequestReader
-from dify_plugin.core.server.stdio.response_writer import StdioResponseWriter
-from dify_plugin.entities import I18nObject
-from dify_plugin.entities.agent import AgentInvokeMessage, AgentRuntime
-from dify_plugin.entities.model.message import PromptMessage, PromptMessageRole
-from dify_plugin.entities.tool import (
+from arkady_plugin.core.runtime import Session
+from arkady_plugin.core.server.stdio.request_reader import StdioRequestReader
+from arkady_plugin.core.server.stdio.response_writer import StdioResponseWriter
+from arkady_plugin.entities import I18nObject
+from arkady_plugin.entities.agent import AgentInvokeMessage, AgentRuntime
+from arkady_plugin.entities.model.message import PromptMessage, PromptMessageRole
+from arkady_plugin.entities.tool import (
     ToolDescription,
     ToolParameter,
     ToolParameterOption,
 )
-from dify_plugin.interfaces.agent import (
+from arkady_plugin.interfaces.agent import (
     AgentModelConfig,
     AgentStrategy,
     AgentToolIdentity,

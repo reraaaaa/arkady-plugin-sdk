@@ -3,8 +3,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from dify_plugin.core import plugin_registration as registration_module
-from dify_plugin.core.plugin_registration import PluginRegistration
+from arkady_plugin.core import plugin_registration as registration_module
+from arkady_plugin.core.plugin_registration import PluginRegistration
 
 
 class AppendTrackingList(UserList):

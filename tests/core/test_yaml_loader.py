@@ -3,8 +3,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-from dify_plugin.core.utils import yaml_loader as yaml_loader_module
-from dify_plugin.core.utils.yaml_loader import load_yaml_file
+from arkady_plugin.core.utils import yaml_loader as yaml_loader_module
+from arkady_plugin.core.utils.yaml_loader import load_yaml_file
 
 
 class SwitchingPath:

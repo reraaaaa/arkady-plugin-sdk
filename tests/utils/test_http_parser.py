@@ -1,7 +1,7 @@
 import pytest
 from werkzeug import Response
 
-from dify_plugin.core.utils.http_parser import deserialize_request, serialize_response
+from arkady_plugin.core.utils.http_parser import deserialize_request, serialize_response
 
 
 def test_deserialize_request() -> None:

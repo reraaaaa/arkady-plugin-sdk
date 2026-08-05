@@ -1,8 +1,8 @@
 [project]
-name = 'dify-plugin'
+name = 'arkady-plugin'
 version = "0.10.1"
-description = 'Dify Plugin SDK'
-authors = [{ name = 'langgenius', email = 'hello@dify.ai' }]
+description = 'Arkady Plugin SDK'
+authors = [{ name = 'reraaaaa' }]
 dependencies = [
     'Flask>=3.1.3',
     'Werkzeug>=3.1.8',
@@ -22,12 +22,12 @@ requires-python = '>=3.12'
 readme = 'README.md'
 license = 'Apache-2.0'
 license-files = ['LICENSE']
-keywords = ['dify', 'plugin', 'sdk']
+keywords = ['arkady', 'plugin', 'sdk']
 
 [project.urls]
-source = 'https://github.com/langgenius/dify-plugin-sdks'
-homepage = 'https://github.com/langgenius/dify-plugin-sdks'
-issues = 'https://github.com/langgenius/dify-plugin-sdks/issues'
+source = 'https://github.com/reraaaaa/arkady-plugin-sdk'
+homepage = 'https://github.com/reraaaaa/arkady-plugin-sdk'
+issues = 'https://github.com/reraaaaa/arkady-plugin-sdk/issues'
 
 [build-system]
 requires = ['uv_build~=0.12.1']

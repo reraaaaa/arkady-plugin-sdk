@@ -1,4 +1,4 @@
-from dify_plugin.core.entities.plugin.setup import (
+from arkady_plugin.core.entities.plugin.setup import (
     PluginArch,
     PluginConfiguration,
     PluginLanguage,

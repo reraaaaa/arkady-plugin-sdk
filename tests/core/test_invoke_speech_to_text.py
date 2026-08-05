@@ -6,11 +6,11 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from dify_plugin.core.entities.plugin.request import ModelInvokeSpeech2TextRequest
-from dify_plugin.core.plugin_executor import PluginExecutor
-from dify_plugin.core.runtime import Session
-from dify_plugin.entities.model import ModelType
-from dify_plugin.interfaces.model.speech2text_model import Speech2TextModel
+from arkady_plugin.core.entities.plugin.request import ModelInvokeSpeech2TextRequest
+from arkady_plugin.core.plugin_executor import PluginExecutor
+from arkady_plugin.core.runtime import Session
+from arkady_plugin.entities.model import ModelType
+from arkady_plugin.interfaces.model.speech2text_model import Speech2TextModel
 
 
 @pytest.mark.parametrize(

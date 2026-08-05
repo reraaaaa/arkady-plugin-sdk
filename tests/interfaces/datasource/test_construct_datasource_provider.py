@@ -1,6 +1,6 @@
 import pytest
 
-from dify_plugin.interfaces.datasource import DatasourceProvider
+from arkady_plugin.interfaces.datasource import DatasourceProvider
 
 
 def test_construct_datasource_provider() -> None:

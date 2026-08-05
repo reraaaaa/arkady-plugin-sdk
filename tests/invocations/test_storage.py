@@ -2,8 +2,8 @@ from collections.abc import Generator
 
 import pytest
 
-from dify_plugin.core.entities.invocation import InvokeType
-from dify_plugin.invocations.storage import (
+from arkady_plugin.core.entities.invocation import InvokeType
+from arkady_plugin.invocations.storage import (
     StorageInvocation,
     StorageInvocationError,
 )

@@ -3,8 +3,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from dify_plugin.core.server.tcp import request_reader as tcp_module
-from dify_plugin.core.server.tcp.request_reader import TCPReaderWriter
+from arkady_plugin.core.server.tcp import request_reader as tcp_module
+from arkady_plugin.core.server.tcp.request_reader import TCPReaderWriter
 
 
 def _make_reader() -> TCPReaderWriter:

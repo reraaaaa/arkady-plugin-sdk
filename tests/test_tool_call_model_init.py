@@ -1,6 +1,6 @@
 import pytest
 
-from dify_plugin.entities.model.message import AssistantPromptMessage
+from arkady_plugin.entities.model.message import AssistantPromptMessage
 
 EMPTY_STRING = ""
 

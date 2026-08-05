@@ -4,8 +4,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from dify_plugin.core.entities.plugin.io import PluginInStream, PluginInStreamEvent
-from dify_plugin.core.server.stdio.request_reader import StdioRequestReader
+from arkady_plugin.core.entities.plugin.io import PluginInStream, PluginInStreamEvent
+from arkady_plugin.core.server.stdio.request_reader import StdioRequestReader
 
 
 class FiniteStdioRequestReader(StdioRequestReader):
@@ -129,7 +129,7 @@ def test_event_loop_does_not_throttle_finite_streams(
 ) -> None:
     sleep = Mock()
     monkeypatch.setattr(
-        "dify_plugin.core.server.__base.request_reader.time.sleep",
+        "arkady_plugin.core.server.__base.request_reader.time.sleep",
         sleep,
     )
 

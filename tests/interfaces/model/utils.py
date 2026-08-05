@@ -1,13 +1,13 @@
 from collections.abc import Mapping
 
-from dify_plugin.core.model_factory import ModelFactory
-from dify_plugin.entities import I18nObject
-from dify_plugin.entities.model import ModelType
-from dify_plugin.entities.model.provider import (
+from arkady_plugin.core.model_factory import ModelFactory
+from arkady_plugin.entities import I18nObject
+from arkady_plugin.entities.model import ModelType
+from arkady_plugin.entities.model.provider import (
     ModelProviderConfiguration,
     ModelProviderConfigurationExtra,
 )
-from dify_plugin.interfaces.model.ai_model import AIModel
+from arkady_plugin.interfaces.model.ai_model import AIModel
 
 
 def prepare_model_factory(models: Mapping[ModelType, type[AIModel]]) -> ModelFactory:

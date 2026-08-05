@@ -3,8 +3,8 @@ from unittest.mock import MagicMock, PropertyMock, patch
 
 import pytest
 
-from dify_plugin.errors.model import CredentialsValidateFailedError
-from dify_plugin.interfaces.model.openai_compatible.text_embedding import (
+from arkady_plugin.errors.model import CredentialsValidateFailedError
+from arkady_plugin.interfaces.model.openai_compatible.text_embedding import (
     OAICompatEmbeddingModel,
 )
 
@@ -35,7 +35,7 @@ def test_validate_credentials_rejects_non_object_response() -> None:
 
     with (
         patch(
-            "dify_plugin.interfaces.model.openai_compatible.text_embedding.requests.post",
+            "arkady_plugin.interfaces.model.openai_compatible.text_embedding.requests.post",
             return_value=response,
         ),
         pytest.raises(CredentialsValidateFailedError),
@@ -55,7 +55,7 @@ def test_validate_credentials_wraps_response_inspection_errors() -> None:
 
     with (
         patch(
-            "dify_plugin.interfaces.model.openai_compatible.text_embedding.requests.post",
+            "arkady_plugin.interfaces.model.openai_compatible.text_embedding.requests.post",
             return_value=response,
         ),
         pytest.raises(CredentialsValidateFailedError, match="broken status"),
@@ -88,7 +88,7 @@ def test_validate_credentials_accepts_duck_typed_response() -> None:
     response.json.return_value = json_result
 
     with patch(
-        "dify_plugin.interfaces.model.openai_compatible.text_embedding.requests.post",
+        "arkady_plugin.interfaces.model.openai_compatible.text_embedding.requests.post",
         return_value=response,
     ):
         OAICompatEmbeddingModel([]).validate_credentials(
@@ -106,7 +106,7 @@ def test_validate_credentials_preserves_response_credential_errors() -> None:
 
     with (
         patch(
-            "dify_plugin.interfaces.model.openai_compatible.text_embedding.requests.post",
+            "arkady_plugin.interfaces.model.openai_compatible.text_embedding.requests.post",
             return_value=response,
         ),
         pytest.raises(CredentialsValidateFailedError) as exc_info,
@@ -126,7 +126,7 @@ def test_validate_credentials_preserves_string_conversion_errors() -> None:
 
     with (
         patch(
-            "dify_plugin.interfaces.model.openai_compatible.text_embedding.requests.post",
+            "arkady_plugin.interfaces.model.openai_compatible.text_embedding.requests.post",
             return_value=response,
         ),
         pytest.raises(RuntimeError) as exc_info,

@@ -3,20 +3,20 @@ from collections.abc import Generator, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 
-from dify_plugin.entities.model import ModelType
-from dify_plugin.entities.model.llm import (
+from arkady_plugin.entities.model import ModelType
+from arkady_plugin.entities.model.llm import (
     LLMResult,
     LLMResultChunk,
     LLMResultChunkDelta,
     LLMUsage,
 )
-from dify_plugin.entities.model.message import (
+from arkady_plugin.entities.model.message import (
     AssistantPromptMessage,
     PromptMessage,
     PromptMessageTool,
 )
-from dify_plugin.errors.model import InvokeError
-from dify_plugin.interfaces.model.large_language_model import LargeLanguageModel
+from arkady_plugin.errors.model import InvokeError
+from arkady_plugin.interfaces.model.large_language_model import LargeLanguageModel
 
 
 class MockLLM(LargeLanguageModel):
