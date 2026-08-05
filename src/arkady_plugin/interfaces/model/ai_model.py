@@ -53,7 +53,7 @@ class AIModel(ABC):
         - This method has been marked as final, DO NOT OVERRIDE IT.
         """
         # NOTE: started_at is not a class variable, it bound to specific instance
-        # FIXES for the issue: https://github.com/dify-ai/arkady-plugin-sdk/issues/190
+        # FIXES for the issue: https://github.com/dify-ai/dify-plugin-sdk/issues/190
         self.started_at = 0
         self.model_schemas = [
             model_schema
@@ -75,7 +75,7 @@ class AIModel(ABC):
 
         # initialize started_at
         # NOTE: started_at is not a class variable, it bound to specific instance
-        # FIXES for the issue: https://github.com/dify-ai/arkady-plugin-sdk/issues/190
+        # FIXES for the issue: https://github.com/dify-ai/dify-plugin-sdk/issues/190
         self.started_at = time.perf_counter()
         try:
             yield

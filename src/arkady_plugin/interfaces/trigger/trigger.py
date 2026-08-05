@@ -200,7 +200,7 @@ class TriggerSubscriptionConstructor(ABC, OAuthProviderProtocol):
         """
         Get the authorization url
 
-        :param redirect_uri: redirect uri provided by dify api
+        :param redirect_uri: redirect uri provided by arkady api
         :param system_credentials: system credentials including client_id and
             client_secret which oauth schema defined
         :return: authorization url
@@ -227,7 +227,7 @@ class TriggerSubscriptionConstructor(ABC, OAuthProviderProtocol):
         """
         Get the credentials
 
-        :param redirect_uri: redirect uri provided by dify api
+        :param redirect_uri: redirect uri provided by arkady api
         :param system_credentials: system credentials including client_id and
             client_secret which oauth schema defined
         :param request: raw http request
@@ -264,7 +264,7 @@ class TriggerSubscriptionConstructor(ABC, OAuthProviderProtocol):
         """
         Refresh the credentials
 
-        :param redirect_uri: redirect uri provided by dify api
+        :param redirect_uri: redirect uri provided by arkady api
         :param system_credentials: system credentials including client_id and
             client_secret which oauth schema defined
         :param credentials: credentials
@@ -305,7 +305,7 @@ class TriggerSubscriptionConstructor(ABC, OAuthProviderProtocol):
 
         Args:
 
-            endpoint: The webhook endpoint URL allocated by Dify for receiving events
+            endpoint: The webhook endpoint URL allocated by Arkady for receiving events
 
             parameters: Parameters for creating the subscription.
                         Structure depends on provider's parameters_schema
@@ -351,7 +351,7 @@ class TriggerSubscriptionConstructor(ABC, OAuthProviderProtocol):
             ...         "events": ["push", "pull_request"]
             ...     }
             ... )
-            >>> print(result.endpoint)  # "https://dify.ai/webhooks/sub_123"
+            >>> print(result.endpoint)  # "https://arkady.ai/webhooks/sub_123"
             >>> print(result.properties["external_id"])  # GitHub webhook ID
 
         """
@@ -376,19 +376,19 @@ class TriggerSubscriptionConstructor(ABC, OAuthProviderProtocol):
         Subclasses must override this method to handle subscription creation.
 
         Implementation checklist:
-        1. Use the endpoint parameter provided by Dify
+        1. Use the endpoint parameter provided by Arkady
         2. Register webhook with external service using their API
         3. Store all necessary information in Subscription.properties for
            future operations (e.g., dispatch_event)
         4. Return Subscription with:
            - expires_at: Set appropriate expiration time
-           - endpoint: The webhook endpoint URL allocated by Dify for
+           - endpoint: The webhook endpoint URL allocated by Arkady for
              receiving events, same as the endpoint parameter
            - parameters: The parameters of the subscription
            - properties: All configuration and external IDs
 
         Args:
-            endpoint: The webhook endpoint URL allocated by Dify for receiving events
+            endpoint: The webhook endpoint URL allocated by Arkady for receiving events
             parameters: Subscription creation parameters
             credentials: Authentication credentials
             credential_type: The type of the credentials, e.g.,
@@ -417,7 +417,7 @@ class TriggerSubscriptionConstructor(ABC, OAuthProviderProtocol):
         """
         Delete a subscription from the external service.
 
-        When the user deletes the subscription, Dify will call this method to remove
+        When the user deletes the subscription, Arkady will call this method to remove
         the trigger subscription from the external service via their API.
 
         Args:
@@ -450,14 +450,14 @@ class TriggerSubscriptionConstructor(ABC, OAuthProviderProtocol):
             This method should never raise exceptions for operational failures.
             Use the UnsubscribeResult object to communicate all outcomes.
             Only raise exceptions for programming errors (e.g., invalid parameters).
-            If this method raises an exception, Dify will still remove the subscription
+            If this method raises an exception, Arkady will still remove the subscription
             but display a warning message to the user.
 
         Examples:
             Successful unsubscription:
             >>> subscription = Subscription(
             ...     expires_at=1234567890,
-            ...     endpoint="https://dify.ai/webhooks/sub_123",
+            ...     endpoint="https://arkady.ai/webhooks/sub_123",
             ...     properties={"external_id": "12345", "repository": "owner/repo"}
             ... )
             >>> result = provider.unsubscribe(
@@ -565,7 +565,7 @@ class TriggerSubscriptionConstructor(ABC, OAuthProviderProtocol):
             Refresh webhook subscription:
             >>> current_sub = Subscription(
             ...     expires_at=1234567890,  # Expiring soon
-            ...     endpoint="https://dify.ai/webhooks/sub_123",
+            ...     endpoint="https://arkady.ai/webhooks/sub_123",
             ...     properties={
             ...         "external_id": "12345",
             ...         "events": ["push", "pull_request"],
@@ -602,7 +602,7 @@ class TriggerSubscriptionConstructor(ABC, OAuthProviderProtocol):
 
         Implementation patterns:
         1. For webhooks without expiration (e.g., GitHub):
-           - Update Subscription.expires_at=-1 so Dify will never call this
+           - Update Subscription.expires_at=-1 so Arkady will never call this
              method again
 
         2. For lease-based subscriptions (e.g., Microsoft Graph):
@@ -659,7 +659,7 @@ class TriggerSubscriptionConstructor(ABC, OAuthProviderProtocol):
         Implementation guidelines:
         When fetching parameter options from an external service, use the
         credentials and credential_type to call the external service API, then
-        return the options to Dify for user selection.
+        return the options to Arkady for user selection.
         Implementations should return a list of available options for the
         parameter.
 

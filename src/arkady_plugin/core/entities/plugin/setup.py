@@ -188,29 +188,29 @@ class PluginConfiguration(BaseModel):
             description=(
                 "The version of the manifest specification, designed for "
                 "backward compatibility,"
-                "when installing an older plugin to a newer Dify, it's hard "
+                "when installing an older plugin to a newer Arkady, it's hard "
                 "to ensure breaking changes never happen,"
-                " but at least, Dify can detect it by this field, it knows "
+                " but at least, Arkady can detect it by this field, it knows "
                 "which version of the manifest is supported."
             ),
         )
         arch: list[PluginArch]
         runner: PluginRunner
-        minimum_dify_version: str | None = Field(
+        minimum_arkady_version: str | None = Field(
             None,
             description=(
-                "The minimum version of Dify, designed for forward "
+                "The minimum version of Arkady, designed for forward "
                 "compatibility."
-                "When installing a newer plugin to an older Dify, many new "
+                "When installing a newer plugin to an older Arkady, many new "
                 "features may not be available,"
-                "but showing the minimum Dify version helps users understand "
+                "but showing the minimum Arkady version helps users understand "
                 "how to upgrade."
             ),
         )
 
-        @field_validator("minimum_dify_version")
+        @field_validator("minimum_arkady_version")
         @classmethod
-        def validate_minimum_dify_version(cls, v: str | None) -> str | None:
+        def validate_minimum_arkady_version(cls, v: str | None) -> str | None:
             if v is None:
                 return v
             try:

@@ -139,7 +139,7 @@ class SchemaDocumentationGenerator:
     def generate_docs(self, output_file: str) -> None:
         with pathlib.Path(output_file).open("w", encoding="utf-8") as f:
             # Write header
-            f.write("# Dify Plugin SDK Schema Documentation\n\n")
+            f.write("# Arkady Plugin SDK Schema Documentation\n\n")
 
             schemas = list_schema_docs()
 

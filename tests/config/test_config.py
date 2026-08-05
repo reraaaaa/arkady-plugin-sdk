@@ -27,12 +27,12 @@ def test_launch_remote_plugin() -> None:
     """
     env = ArkadyPluginEnv(
         INSTALL_METHOD=InstallMethod.Remote,
-        REMOTE_INSTALL_URL="debug.dify.ai:5003",
+        REMOTE_INSTALL_URL="debug.arkady.ai:5003",
         REMOTE_INSTALL_KEY="19dcf2f3-2856-4fa4-b32b-9ece9b741977",
     )
 
     assert InstallMethod.Remote == env.INSTALL_METHOD
-    assert env.REMOTE_INSTALL_URL == "debug.dify.ai:5003"
+    assert env.REMOTE_INSTALL_URL == "debug.arkady.ai:5003"
     assert env.REMOTE_INSTALL_KEY == "19dcf2f3-2856-4fa4-b32b-9ece9b741977"
 
 

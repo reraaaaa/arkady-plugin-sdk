@@ -44,7 +44,7 @@ just clean                             # Remove local build/test artifacts
 
 ### Core SDK Architecture
 
-The Dify Plugin SDK follows a modular architecture with clear separation of concerns:
+The Arkady Plugin SDK follows a modular architecture with clear separation of concerns:
 
 #### Core Components (`src/arkady_plugin/core/`)
 
@@ -79,7 +79,7 @@ The Dify Plugin SDK follows a modular architecture with clear separation of conc
 
 - Each plugin operation runs in a `Session` context
 - Sessions provide access to invocations (model, tool, app, storage, file)
-- Backwards invocation allows plugins to call Dify services
+- Backwards invocation allows plugins to call Arkady services
 
 #### Multi-Modal Communication
 
@@ -97,7 +97,7 @@ The Dify Plugin SDK follows a modular architecture with clear separation of conc
 
 - **SDK Version:** Defined by `[project].version` in `pyproject.toml` (semantic versioning)
 - **Manifest Version:** Plugin compatibility version (currently 0.0.2)
-- **Minimum Dify Version:** Required Dify version for plugin features
+- **Minimum Arkady Version:** Required Arkady version for plugin features
 
 ## Development Workflow
 

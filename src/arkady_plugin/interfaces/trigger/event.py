@@ -35,7 +35,7 @@ class Event(ABC):
 
     Workflow:
     1. Trigger receives webhook → dispatch_event() → returns Event names
-    2. Dify invokes the specified Event → _on_event() → returns Variables
+    2. Arkady invokes the specified Event → _on_event() → returns Variables
     3. Variables are passed to the workflow for processing
     """
 

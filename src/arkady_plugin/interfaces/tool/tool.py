@@ -16,7 +16,7 @@ from arkady_plugin.entities.tool import (
     ToolRuntime,
     ToolSelector,
 )
-from arkady_plugin.file.constants import DIFY_FILE_IDENTITY, DIFY_TOOL_SELECTOR_IDENTITY
+from arkady_plugin.file.constants import ARKADY_FILE_IDENTITY, ARKADY_TOOL_SELECTOR_IDENTITY
 from arkady_plugin.file.entities import FileType
 from arkady_plugin.file.file import File
 from arkady_plugin.protocol.oauth import OAuthCredentials
@@ -248,7 +248,7 @@ class ToolLike[T: InvokeMessage](ABC):
         for parameter, value in tool_parameters.items():
             if (
                 isinstance(value, dict)
-                and value.get("dify_model_identity") == DIFY_FILE_IDENTITY
+                and value.get("arkady_model_identity") == ARKADY_FILE_IDENTITY
             ):
                 tool_parameters[parameter] = File(
                     url=value["url"],
@@ -260,7 +260,7 @@ class ToolLike[T: InvokeMessage](ABC):
                 )
             elif isinstance(value, list) and all(
                 isinstance(item, dict)
-                and item.get("dify_model_identity") == DIFY_FILE_IDENTITY
+                and item.get("arkady_model_identity") == ARKADY_FILE_IDENTITY
                 for item in value
             ):
                 tool_parameters[parameter] = [
@@ -276,12 +276,12 @@ class ToolLike[T: InvokeMessage](ABC):
                 ]
             elif (
                 isinstance(value, dict)
-                and value.get("dify_model_identity") == DIFY_TOOL_SELECTOR_IDENTITY
+                and value.get("arkady_model_identity") == ARKADY_TOOL_SELECTOR_IDENTITY
             ):
                 tool_parameters[parameter] = ToolSelector.model_validate(value)
             elif isinstance(value, list) and all(
                 isinstance(item, dict)
-                and item.get("dify_model_identity") == DIFY_TOOL_SELECTOR_IDENTITY
+                and item.get("arkady_model_identity") == ARKADY_TOOL_SELECTOR_IDENTITY
                 for item in value
             ):
                 tool_parameters[parameter] = [

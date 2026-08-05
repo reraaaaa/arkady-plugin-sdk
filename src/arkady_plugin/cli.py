@@ -5,7 +5,7 @@ from arkady_plugin.commands.generate_docs import generate_docs
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Dify Plugin SDK Documentation Generator"
+        description="Arkady Plugin SDK Documentation Generator"
     )
     parser.add_argument("command", choices=["generate-docs"], help="Command to run")
     args = parser.parse_args()

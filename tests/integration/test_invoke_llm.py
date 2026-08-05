@@ -2,7 +2,7 @@ import pathlib
 
 import pytest
 
-from arkady_plugin.config.integration_config import IntegrationConfig, find_dify_cli_path
+from arkady_plugin.config.integration_config import IntegrationConfig, find_arkady_cli_path
 from arkady_plugin.core.entities.plugin.request import (
     ModelActions,
     ModelInvokeLLMRequest,
@@ -23,8 +23,8 @@ _OPENAI_PLUGIN_URL = (
 )
 
 pytestmark = pytest.mark.skipif(
-    find_dify_cli_path() is None,
-    reason="dify cli not found; install arkady-plugin-cli to run integration tests",
+    find_arkady_cli_path() is None,
+    reason="arkady cli not found; install arkady-plugin-cli to run integration tests",
 )
 
 

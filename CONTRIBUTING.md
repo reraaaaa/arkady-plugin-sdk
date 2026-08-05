@@ -1,4 +1,4 @@
-# Contributing to Dify Plugin SDK
+# Contributing to Arkady Plugin SDK
 
 This guide reflects the repository's current local tooling and GitHub Actions
 checks.
@@ -84,7 +84,7 @@ Use these commands for normal development:
 Notes:
 
 - `just check` is the non-mutating validation entrypoint used by PR checks and Git hooks.
-- Integration tests that need the Dify plugin CLI are skipped when the binary is unavailable.
+- Integration tests that need the Arkady plugin CLI are skipped when the binary is unavailable.
 - CI installs the CLI with [`scripts/setup-arkady-plugin-cli.sh`](scripts/setup-arkady-plugin-cli.sh) before running tests.
 - If you change dependencies, refresh and commit [`uv.lock`](uv.lock) before opening a pull request.
 
@@ -98,7 +98,7 @@ Pull requests targeting `main` currently run these checks:
 2. `just check` on Python 3.12, including `uv.lock` freshness validation
 3. `just test` on Python 3.12 and 3.13 through the reusable test workflow
 
-The test workflow installs the Dify plugin CLI, runs `just dev`, and then runs `just test`.
+The test workflow installs the Arkady plugin CLI, runs `just dev`, and then runs `just test`.
 
 Pushes to `main` also run the MkDocs workflow.
 It runs `just docs` on Python 3.12 and deploys `.mkdocs` to GitHub Pages.

@@ -1,2 +1,2 @@
-DIFY_FILE_IDENTITY = "__dify__file__"
-DIFY_TOOL_SELECTOR_IDENTITY = "__dify__tool_selector__"
+ARKADY_FILE_IDENTITY = "__arkady__file__"
+ARKADY_TOOL_SELECTOR_IDENTITY = "__arkady__tool_selector__"

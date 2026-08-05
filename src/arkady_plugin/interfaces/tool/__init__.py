@@ -1,7 +1,7 @@
 from .tool import (
     ABC,
-    DIFY_FILE_IDENTITY,
-    DIFY_TOOL_SELECTOR_IDENTITY,
+    ARKADY_FILE_IDENTITY,
+    ARKADY_TOOL_SELECTOR_IDENTITY,
     Any,
     File,
     FileType,
@@ -29,8 +29,8 @@ from .tool import (
 
 __all__ = [
     "ABC",
-    "DIFY_FILE_IDENTITY",
-    "DIFY_TOOL_SELECTOR_IDENTITY",
+    "ARKADY_FILE_IDENTITY",
+    "ARKADY_TOOL_SELECTOR_IDENTITY",
     "Any",
     "File",
     "FileType",

@@ -2,14 +2,14 @@ import httpx
 from pydantic import BaseModel
 
 from arkady_plugin.config.config import ArkadyPluginEnv
-from arkady_plugin.file.constants import DIFY_FILE_IDENTITY
+from arkady_plugin.file.constants import ARKADY_FILE_IDENTITY
 from arkady_plugin.file.entities import FileType
 
 _plugin_config = ArkadyPluginEnv()
 
 
 class File(BaseModel):
-    dify_model_identity: str = DIFY_FILE_IDENTITY
+    arkady_model_identity: str = ARKADY_FILE_IDENTITY
     url: str
     mime_type: str | None = None
     filename: str | None = None

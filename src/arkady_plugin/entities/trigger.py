@@ -430,7 +430,7 @@ class Subscription(BaseModel):
 
     endpoint: str = Field(
         ...,
-        description="The webhook endpoint URL allocated by Dify for receiving events",
+        description="The webhook endpoint URL allocated by Arkady for receiving events",
     )
 
     parameters: Mapping[str, Any] | None = Field(

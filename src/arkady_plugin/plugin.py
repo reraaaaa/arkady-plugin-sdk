@@ -631,7 +631,7 @@ class Plugin(IOServer, Router):
     @staticmethod
     def _get_remote_install_host_and_port(config: ArkadyPluginEnv) -> tuple[str, int]:
         """Get host and port for remote installation
-        :param config: Dify plugin env config
+        :param config: Arkady plugin env config
         :return: host and port
 
         Returns:

@@ -9,8 +9,6 @@ from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _PLUGIN_NAMES = [
-    "dify",
-    "dify.exe",
     "arkady-plugin",
     "arkady-plugin.exe",
     "arkady-plugin-darwin-amd64",
@@ -22,8 +20,8 @@ _PLUGIN_NAMES = [
 ]
 
 
-def find_dify_cli_path() -> str | None:
-    configured_path = os.getenv("DIFY_CLI_PATH")
+def find_arkady_cli_path() -> str | None:
+    configured_path = os.getenv("ARKADY_CLI_PATH")
     if configured_path:
         return configured_path
 
@@ -36,30 +34,30 @@ def find_dify_cli_path() -> str | None:
 
 
 class IntegrationConfig(BaseSettings):
-    dify_cli_path: str = Field(default="", description="The path to the dify cli")
+    arkady_cli_path: str = Field(default="", description="The path to the arkady cli")
 
-    @field_validator("dify_cli_path")
+    @field_validator("arkady_cli_path")
     @classmethod
-    def validate_dify_cli_path(cls, v: str) -> str:
-        # find the dify cli path
+    def validate_arkady_cli_path(cls, v: str) -> str:
+        # find the arkady cli path
         if not v:
-            v = find_dify_cli_path()
+            v = find_arkady_cli_path()
 
             if not v:
-                msg = "dify cli not found"
+                msg = "arkady cli not found"
                 raise ValueError(msg)
 
-        # check dify version
+        # check arkady cli version
         version = subprocess.check_output([v, "version"]).decode("utf-8")  # ruff:ignore[subprocess-without-shell-equals-true]
 
         try:
             version = Version(version)
         except Exception as e:
-            msg = "dify cli version is not valid"
+            msg = "arkady cli version is not valid"
             raise ValueError(msg) from e
 
         if version < Version("0.1.0"):
-            msg = "dify cli version must be greater than 0.1.0 to support plugin run"
+            msg = "arkady cli version must be greater than 0.1.0 to support plugin run"
             raise ValueError(
                 msg,
             )

@@ -97,7 +97,7 @@ class PluginRunner:
 
         self.process = subprocess.Popen(  # ruff:ignore[subprocess-without-shell-equals-true]
             [
-                self.config.dify_cli_path,
+                self.config.arkady_cli_path,
                 "plugin",
                 "run",
                 self.plugin_package_path,
@@ -136,7 +136,7 @@ class PluginRunner:
         # build plugin
         output = subprocess.check_output(  # ruff:ignore[subprocess-without-shell-equals-true]
             [
-                self.config.dify_cli_path,
+                self.config.arkady_cli_path,
                 "plugin",
                 "package",
                 package_path,

@@ -181,7 +181,7 @@ class Session:
             else context or SessionContext()
         )
 
-        # dify plugin daemon url
+        # arkady plugin daemon url
         self.arkady_plugin_daemon_url: str | None = arkady_plugin_daemon_url
 
         # max invocation timeout (seconds)
@@ -241,7 +241,7 @@ class BackwardsInvocation[T: BaseModel | dict | str]:
     ) -> None:
         """Initializes a backwards invocation handler.
 
-        Backwards invocations allow the plugin to call back to the Dify platform
+        Backwards invocations allow the plugin to call back to the Arkady platform
         to use its features like models, tools, or storage.
 
         :param session: The session object containing context for the invocation.
@@ -266,7 +266,7 @@ class BackwardsInvocation[T: BaseModel | dict | str]:
         data: dict,
     ) -> Generator[T, None, None]:
         """
-        backwards invoke dify depends on current runtime type
+        backwards invoke arkady depends on current runtime type
         """
         backwards_request_id = self._generate_backwards_request_id()
 
@@ -345,7 +345,7 @@ class BackwardsInvocation[T: BaseModel | dict | str]:
             / "transaction"
         )
         headers = {
-            "Dify-Plugin-Session-ID": self.session.session_id,
+            "Arkady-Plugin-Session-ID": self.session.session_id,
         }
 
         payload = self.session.writer.session_message_text(
