@@ -1,90 +1,93 @@
 # Arkady Plugin SDK
 
-A Python SDK for building Arkady plugins.
+Python SDK для разработки плагинов Arkady.
 
-## Development
+## Разработка
 
-This repository uses [`just`](https://github.com/casey/just) as its command runner.
-Install it with your preferred package manager, or with uv:
+Репозиторий использует [`just`](https://github.com/casey/just) как командный раннер.
+Установить можно любым удобным пакетным менеджером или через uv:
 
 ```bash
 uv tool install rust-just
 ```
 
-Common development commands:
+Основные команды разработки:
 
 ```bash
-just dev       # Sync default dev dependencies
-just fmt       # Apply formatting fixes
-just lint      # Format and apply lint fixes
-just check     # Check lockfile, formatting, and linting
-just test      # Run SDK tests
-just build     # Build source and wheel distributions
-just docs      # Generate schema documentation
+just dev       # Синхронизировать дефолтные dev-зависимости
+just fmt       # Применить автоформатирование
+just lint      # Форматирование + автофиксы линта
+just check     # Проверить lockfile, форматирование и линт
+just test      # Запустить тесты SDK
+just build     # Собрать source- и wheel-дистрибутивы
+just docs      # Сгенерировать документацию по схемам
 ```
 
-## LLM Polling Support
+## Поддержка polling-режима для LLM
 
-SDK 0.9.0 adds support for polling-based LLM invocation. A model can now
-declare the `polling` feature and implement polling methods, allowing plugins
-to submit long-running provider jobs and return later checks through a short
-request/response flow.
+SDK 0.9.0 добавляет поддержку вызова LLM через polling. Теперь модель может
+объявить фичу `polling` и реализовать методы опроса — плагины могут отправлять
+долгоживущие задания провайдеру и позже проверять статус через короткий
+цикл запрос/ответ.
 
-Polling results use three states:
+Результаты polling бывают трёх состояний:
 
-- `running` returns plugin-owned state for the next check.
-- `succeeded` returns the final LLM result.
-- `failed` returns a terminal error.
+- `running` — возвращает состояние, которым владеет плагин, для следующей проверки.
+- `succeeded` — возвращает финальный результат LLM.
+- `failed` — возвращает терминальную ошибку.
 
-## Version Management
+## Управление версиями
 
-This SDK follows Semantic Versioning (a.b.c):
+SDK следует Semantic Versioning (a.b.c):
 
-- a: Major version - Indicates significant architectural changes or incompatible API modifications
-- b: Minor version - Indicates new feature additions while maintaining backward compatibility
-- c: Patch version - Indicates backward-compatible bug fixes
+- a: мажорная версия — значимые архитектурные изменения или несовместимые правки API
+- b: минорная версия — добавление новых фич с сохранением обратной совместимости
+- c: патч-версия — обратно совместимые исправления багов
 
-### For SDK Users
+### Для пользователей SDK
 
-When depending on this SDK, it's recommended to specify version constraints that:
+При объявлении зависимости от этого SDK рекомендуется указывать ограничения версии так, чтобы:
 
-- Allow patch and minor updates for bug fixes and new features
-- Prevent major version updates to avoid breaking changes
+- разрешать патч- и минорные обновления (баг-фиксы и новые фичи)
+- запрещать мажорные обновления во избежание breaking changes
 
-Example in your project's dependency management:
+Пример в зависимостях вашего проекта:
 
 ```python
 arkady_plugin >= 0.8
 ```
 
-## Manifest Version Reference
+## Справочник по версиям манифеста
 
-For the manifest specification, we've introduced two versioning fields:
+Для спецификации манифеста введены два поля версионирования:
 
-- `meta.version` - The version of the manifest specification, designed for backward compatibility. When installing an older plugin to a newer Arkady, it's difficult to ensure breaking changes never occur, but at least Arkady can detect them through this field. Once an unsupported version is detected, Arkady will only use the supported parts of the plugin.
-- `meta.minimum_arkady_version` - The minimum version of Arkady, designed for forward compatibility. When installing a newer plugin to an older Arkady, many new features may not be available, but showing the minimum Arkady version helps users understand how to upgrade.
+- `meta.version` — версия спецификации манифеста, для обратной совместимости. При установке старого плагина в новую версию Arkady сложно гарантировать отсутствие breaking changes, но по этому полю Arkady может их обнаружить. Если версия не поддерживается — Arkady использует только поддерживаемую часть функционала плагина.
+- `meta.minimum_arkady_version` — минимальная версия Arkady, для прямой совместимости. При установке нового плагина в старую версию Arkady многие новые фичи могут быть недоступны, но указание минимальной версии Arkady подсказывает пользователю, до какой версии нужно обновиться.
 
-### Meta.Version Reference
+### Справочник Meta.Version
 
-| Manifest Version | Description                                                                                                                                                                                                                   |
+| Версия манифеста | Описание                                                                                                                                                                                                                   |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.0.2            | As `ToolProviderType` now supports `mcp`, an elder implementation is going to broken when user selected a `mcp` tool in Arkady, so we bump it to 0.0.2 to ensure Arkady knows that `mcp` is disabled if meta.version under 0.0.2. |
-| 0.0.1            | Initial release                                                                                                                                                                                                               |
+| 0.0.2            | Поскольку `ToolProviderType` теперь поддерживает `mcp`, старая реализация ломается при выборе пользователем `mcp`-инструмента в Arkady — версия поднята до 0.0.2, чтобы Arkady знал: `mcp` отключён при meta.version ниже 0.0.2. |
+| 0.0.1            | Первый релиз                                                                                                                                                                                                               |
 
-### Meta.MinimumArkadyVersion Reference
+### Справочник Meta.MinimumArkadyVersion
 
-| Minimum Arkady Version | SDK Version   | Description                                        |
+| Минимальная версия Arkady | Версия SDK    | Описание                                        |
 | -------------------- | ------------- | -------------------------------------------------- |
-| 1.2.0                | 0.2.0         | Support fetching application info                  |
-| 1.4.0                | 0.0.1-beta.49 | Support LLM multimodal output                      |
-| 1.4.0                | 0.3.1         | Support OAuth functionality for plugins            |
-| 1.5.1                | 0.4.0         | Support `dynamic-select` parameter type            |
-| 1.5.1                | 0.4.0         | Support LLM structured output                      |
-| 1.6.0                | 0.4.1         | Support `dark-icon` field in manifest              |
-| 1.7.0                | 0.4.2         | Support OAuth functionality for plugins            |
-| 1.8.1                | 0.4.4         | Support filename in MultiModalPromptMessageContent |
-| 1.9.0                | 0.5.0         | Support Datasource functionality for plugins       |
-| 1.10.0               | 0.6.0         | Support Trigger functionality for plugins          |
-| 1.11.0               | 0.7.0         | Support Multimodal Reranking / Embeddings          |
-| 1.14.0               | 0.8.1         | Dependency and project structure cleanup           |
-| 1.14.2               | 0.9.0         | Support polling-based LLM plugin invocations       |
+| 1.2.0                | 0.2.0         | Поддержка получения информации о приложении                  |
+| 1.4.0                | 0.0.1-beta.49 | Поддержка мультимодального вывода LLM                      |
+| 1.4.0                | 0.3.1         | Поддержка OAuth для плагинов            |
+| 1.5.1                | 0.4.0         | Поддержка типа параметра `dynamic-select`            |
+| 1.5.1                | 0.4.0         | Поддержка structured output для LLM                      |
+| 1.6.0                | 0.4.1         | Поддержка поля `dark-icon` в манифесте              |
+| 1.7.0                | 0.4.2         | Поддержка OAuth для плагинов            |
+| 1.8.1                | 0.4.4         | Поддержка filename в MultiModalPromptMessageContent |
+| 1.9.0                | 0.5.0         | Поддержка функционала Datasource для плагинов       |
+| 1.10.0               | 0.6.0         | Поддержка функционала Trigger для плагинов       |
+| 1.11.0               | 0.7.0         | Поддержка мультимодального Reranking / Embeddings          |
+| 1.14.0               | 0.8.1         | Чистка зависимостей и структуры проекта           |
+| 1.14.2               | 0.9.0         | Поддержка polling-вызовов LLM-плагинов       |
+
+---
+English version: [README.en.md](README.en.md)
