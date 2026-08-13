@@ -1,6 +1,6 @@
 [project]
 name = 'arkady-plugin'
-version = "0.10.2"
+version = "0.10.3"
 description = 'Arkady Plugin SDK'
 authors = [{ name = 'reraaaaa' }]
 dependencies = [
