@@ -128,7 +128,7 @@ jobs:
       - publish-github-draft
     environment:
       name: testpypi
-      url: https://test.pypi.org/project/dify-plugin/${{ needs.verify-tag.outputs.version }}/
+      url: https://test.pypi.org/project/arkady-plugin-sdk/${{ needs.verify-tag.outputs.version }}/
     permissions:
       id-token: write
     steps:
@@ -153,7 +153,7 @@ jobs:
       - publish-testpypi
     environment:
       name: pypi
-      url: https://pypi.org/project/dify-plugin/${{ needs.verify-tag.outputs.version }}/
+      url: https://pypi.org/project/arkady-plugin-sdk/${{ needs.verify-tag.outputs.version }}/
     permissions:
       contents: write
       id-token: write
