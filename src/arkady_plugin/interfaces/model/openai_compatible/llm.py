@@ -587,7 +587,13 @@ class OAICompatLargeLanguageModel(_CommonOaiApiCompat, LargeLanguageModel):
                     for tool in tools
                 ]
             elif function_calling_type == "tool_call":
-                data["tool_choice"] = "auto"
+                # Previously hardcoded to "auto" — provider plugins had no
+                # way to request a different tool_choice (e.g. "required",
+                # to force an actual tool call instead of the model
+                # narrating the action in plain text). model_parameters is
+                # already spread into data above, so if it set tool_choice
+                # we keep that value; otherwise the default is unchanged.
+                data.setdefault("tool_choice", "auto")
 
                 formatted_tools.extend(
                     PromptMessageFunction(function=tool).model_dump() for tool in tools

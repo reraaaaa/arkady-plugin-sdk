@@ -8,6 +8,7 @@ import pytest
 
 from arkady_plugin.entities.model.llm import LLMResultChunk
 from arkady_plugin.entities.model.message import (
+    PromptMessageTool,
     TextPromptMessageContent,
     UserPromptMessage,
     VideoPromptMessageContent,
@@ -180,6 +181,40 @@ def test_generate_encodes_request_json_as_utf8() -> None:
         )
 
     invalid_post.assert_not_called()
+
+
+def _tool_call_request_body(model_parameters: dict) -> dict:
+    credentials = {
+        "endpoint_url": "https://example.com/v1",
+        "mode": "chat",
+        "function_calling_type": "tool_call",
+    }
+    response = MagicMock(status_code=HTTPStatus.OK, encoding=None)
+    llm = OAICompatLargeLanguageModel([])
+    tool = PromptMessageTool(name="search", description="search", parameters={})
+
+    with patch(
+        "arkady_plugin.interfaces.model.openai_compatible.llm.requests.post",
+        return_value=response,
+    ) as post:
+        llm._generate(
+            "model",
+            credentials,
+            [UserPromptMessage(content="hi")],
+            model_parameters,
+            tools=[tool],
+        )
+
+    return json.loads(post.call_args.kwargs["data"])
+
+
+def test_generate_defaults_tool_choice_to_auto() -> None:
+    assert _tool_call_request_body({})["tool_choice"] == "auto"
+
+
+def test_generate_respects_tool_choice_override() -> None:
+    body = _tool_call_request_body({"tool_choice": "required"})
+    assert body["tool_choice"] == "required"
 
 
 @pytest.mark.parametrize("extra_headers", [False, "", [], [("X-Api-Key", "value")]])
