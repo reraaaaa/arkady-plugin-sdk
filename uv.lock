@@ -25,7 +25,7 @@ wheels = [
 ]
 
 [[package]]
-name = "arkady-plugin"
+name = "arkady-plugin-sdk"
 version = "0.10.4"
 source = { editable = "." }
 dependencies = [

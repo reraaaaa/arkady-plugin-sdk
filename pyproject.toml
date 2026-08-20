@@ -1,5 +1,5 @@
 [project]
-name = 'arkady-plugin'
+name = 'arkady-plugin-sdk'
 version = "0.10.4"
 description = 'Arkady Plugin SDK'
 authors = [{ name = 'reraaaaa' }]
@@ -32,6 +32,15 @@ issues = 'https://github.com/reraaaaa/arkady-plugin-sdk/issues'
 [build-system]
 requires = ['uv_build~=0.12.1']
 build-backend = 'uv_build'
+
+[tool.uv.build-backend]
+# Distribution renamed to "arkady-plugin-sdk" (matches the repo/GitHub name,
+# was confusingly close to the separate "arkady_plugins" repo) — but every
+# plugin's code does `import arkady_plugin`, and changing that would touch
+# every plugin in arkady_plugins. Decouple: keep the actual module at
+# src/arkady_plugin/, only the PyPI/install name changes (same pattern as
+# beautifulsoup4 -> bs4, PyYAML -> yaml).
+module-name = 'arkady_plugin'
 
 [dependency-groups]
 dev = [
